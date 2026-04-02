@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oviken Mining Controversy – Anti-Mining Wiki</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --paper: #f7f4ee;
+    --paper-dark: #ede9df;
+    --accent: #8b1a1a;
+    --accent-light: #c0392b;
+    --muted: #6b6860;
+    --border: #d4cfc4;
+    --highlight: #fff8dc;
+    --sidebar-bg: #f2ede3;
+    --link: #2c5f8a;
+    --link-hover: #1a3d5c;
+    --warning-bg: #fff3cd;
+    --warning-border: #c8a000;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--ink);
+    color: #e8e2d4;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar a { color: #c8b89a; text-decoration: none; }
+  .topbar a:hover { color: #fff; }
+
+  /* HEADER */
+  header {
+    background: var(--paper);
+    border-bottom: 3px double var(--border);
+    padding: 18px 24px 12px;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .site-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    text-decoration: none;
+    border-right: 2px solid var(--border);
+    padding-right: 24px;
+  }
+  .site-logo span { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .search-bar {
+    flex: 1;
+    max-width: 420px;
+    display: flex;
+    gap: 6px;
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 7px 12px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-bar input:focus { border-color: var(--accent); }
+  .search-bar button {
+    padding: 7px 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .search-bar button:hover { background: var(--accent-light); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--paper-dark);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-tabs-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 0 0 24px;
+    gap: 0;
+  }
+  .nav-tabs a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-tabs a:hover, .nav-tabs a.active {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .nav-tabs a.active { font-weight: 600; border-bottom: 2px solid var(--paper); margin-bottom: -1px; }
+
+  /* LAYOUT */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ARTICLE */
+  .article-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .article-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  /* ALERT BOX */
+  .alert-box {
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    border-left: 4px solid var(--warning-border);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .alert-box strong { color: #7a5c00; }
+
+  /* TOC */
+  .toc {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    display: inline-block;
+    min-width: 240px;
+    max-width: 100%;
+  }
+  .toc-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .toc ol { padding-left: 20px; }
+  .toc li { font-size: 13.5px; margin: 4px 0; }
+  .toc a { color: var(--link); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  .toc ol ol { padding-left: 18px; }
+  .toc ol ol li { font-size: 12.5px; color: var(--muted); }
+
+  /* BODY TEXT */
+  .article-body h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin: 32px 0 12px;
+  }
+  .article-body h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 22px 0 8px;
+  }
+  .article-body p {
+    margin-bottom: 14px;
+    font-size: 15.5px;
+  }
+  .article-body a { color: var(--link); text-decoration: none; border-bottom: 1px solid #c8ddef; }
+  .article-body a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .article-body ul, .article-body ol {
+    padding-left: 26px;
+    margin-bottom: 16px;
+  }
+  .article-body li { margin-bottom: 6px; font-size: 15.5px; }
+
+  /* QUOTE */
+  blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 20px 0;
+    padding: 10px 20px;
+    background: var(--highlight);
+    font-style: italic;
+    color: #333;
+    font-size: 15px;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* INFOBOX */
+  .infobox {
+    float: right;
+    clear: right;
+    margin: 0 0 20px 28px;
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    width: 240px;
+    font-size: 13px;
+  }
+  .infobox-title {
+    background: var(--accent);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  .infobox-img {
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(135deg, #2d5016 0%, #4a7c2f 40%, #1a3d5c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+  .infobox table { width: 100%; border-collapse: collapse; }
+  .infobox tr { border-top: 1px solid var(--border); }
+  .infobox td { padding: 6px 10px; vertical-align: top; }
+  .infobox td:first-child { color: var(--muted); font-weight: 600; width: 45%; }
+  .infobox td:last-child { color: var(--ink); }
+
+  /* SIDEBAR */
+  .sidebar { }
+  .sidebar-box {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .sidebar-box-title {
+    background: var(--ink);
+    color: #e8e2d4;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 8px 12px;
+  }
+  .sidebar-box-body { padding: 12px; }
+  .sidebar-box-body ul { padding-left: 18px; }
+  .sidebar-box-body li { font-size: 13px; margin-bottom: 5px; color: var(--ink); }
+  .sidebar-box-body a { color: var(--link); text-decoration: none; font-size: 13px; }
+  .sidebar-box-body a:hover { color: var(--accent); text-decoration: underline; }
+  .sidebar-box-body p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* STATUS TAG */
+  .status-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-left: 4px;
+  }
+  .tag-red { background: #fde8e8; color: #8b1a1a; border: 1px solid #e8b4b4; }
+  .tag-orange { background: #fff0e0; color: #8b4a00; border: 1px solid #e8c88a; }
+  .tag-green { background: #e8f4e8; color: #1a6b1a; border: 1px solid #90c890; }
+
+  /* REFERENCES */
+  .references {
+    font-size: 13px;
+    column-count: 2;
+    column-gap: 24px;
+    margin-top: 8px;
+  }
+  .references li { margin-bottom: 6px; break-inside: avoid; }
+  .references a { color: var(--link); word-break: break-all; }
+
+  /* CATEGORIES */
+  .categories {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--border);
+    padding: 10px 16px;
+    margin-top: 36px;
+    font-size: 13px;
+  }
+  .categories strong { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+  .categories a { color: var(--link); margin-right: 10px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: #8a8478;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 48px;
+    letter-spacing: 0.05em;
+  }
+  footer a { color: #c8b89a; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .article-body, .sidebar { animation: fadeIn 0.5s ease both; }
+  .sidebar { animation-delay: 0.15s; }
+
+  @media (max-width: 780px) {
+    .layout { grid-template-columns: 1fr; }
+    .infobox { float: none; width: 100%; margin: 0 0 20px 0; }
+    .references { column-count: 1; }
+    .article-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Anti-Mining Information Project</span>
+  <span><a href="#">Home</a> · <a href="#">All Articles</a> · <a href="#">Contribute</a> · <a href="#">About</a></span>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a class="site-logo" href="#">Mining Watch<span>Community Knowledge Base</span></a>
+    <div class="search-bar">
+      <input type="text" placeholder="Search articles…">
+      <button>Search</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <a href="#" class="active">Article</a>
+    <a href="#">Talk</a>
+    <a href="#">Edit</a>
+    <a href="#">History</a>
+    <a href="#">Sources</a>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- MAIN ARTICLE -->
+  <main>
+    <h1 class="article-title">Oviken Uranium &amp; Mining Controversy</h1>
+    <p class="article-subtitle">Jämtland County, Sweden · Ongoing dispute · Last updated March 2026</p>
+
+    <div class="alert-box">
+      ⚠️ <strong>Active situation:</strong> Sweden lifted its uranium mining ban in November 2025. Mining permits and fieldwork are actively being pursued in the Oviken/Viken area. This article is subject to frequent updates.
+    </div>
+
+    <div class="infobox">
+      <div class="infobox-title">Oviken, Jämtland</div>
+      <div class="infobox-img">Storsjön Lake Region</div>
+      <table>
+        <tr><td>Location</td><td>Berg Municipality, Jämtland, Sweden</td></tr>
+        <tr><td>Affected area</td><td>Viken deposit region</td></tr>
+        <tr><td>Key lake</td><td>Storsjön (5th largest in Sweden)</td></tr>
+        <tr><td>Water supply</td><td>~60,000 people</td></tr>
+        <tr><td>Minerals</td><td>Uranium, vanadium, potassium, zinc, molybdenum</td></tr>
+        <tr><td>Companies</td><td>Aura Energy (AUS), District Metals (CAN), Bergslagen Metals</td></tr>
+        <tr><td>Ban lifted</td><td>November 2025 <span class="status-tag tag-red">Active</span></td></tr>
+        <tr><td>Community stance</td><td>Strongly opposed <span class="status-tag tag-green">Organised</span></td></tr>
+      </table>
+    </div>
+
+    <p><strong>Oviken</strong> is a village in Berg Municipality in <a href="#">Jämtland County</a>, Sweden, and has become the focal point of a major dispute over proposed uranium and polymetallic mining in the region. The controversy centres on the <strong>Viken deposit</strong> and the <strong>Häggån</strong> project area, where international mining companies have sought to extract uranium, vanadium, and other minerals from <a href="#">alum shale</a> formations. The local community, environmentalists, and medical professionals have mounted strong opposition, citing threats to water supplies, agricultural land, and public health.</p>
+
+    <p>The region sits near <strong>Storsjön</strong>, Sweden's fifth-largest lake, which provides drinking water to approximately 60,000 people. Critics warn that mining in alum shale — a formation known for leaching heavy metals and radioactive materials — poses an unacceptable risk to the surrounding environment.</p>
+
+    <!-- TOC -->
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#geology">Geology &amp; Mineral Deposits</a></li>
+        <li><a href="#companies">Mining Companies Involved</a>
+          <ol>
+            <li><a href="#aura">Aura Energy</a></li>
+            <li><a href="#district">District Metals</a></li>
+            <li><a href="#bergslagen">Bergslagen Metals</a></li>
+          </ol>
+        </li>
+        <li><a href="#ban">Sweden's Uranium Ban &amp; Its Repeal</a></li>
+        <li><a href="#opposition">Community Opposition</a></li>
+        <li><a href="#environmental">Environmental Concerns</a></li>
+        <li><a href="#legal">Legal Actions</a></li>
+        <li><a href="#current">Current Status (2026)</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </div>
+
+    <div class="article-body">
+
+      <h2 id="background">1. Background</h2>
+      <p>The Oviken area in Jämtland has long been known to contain significant mineral deposits within its alum shale bedrock. While mining interest in the region dates back decades, serious modern commercial interest intensified in the 2000s when Australian company <strong>Aura Energy</strong> obtained its first exploration permit in Berg Municipality in 2006.</p>
+      <p>In April 2023, hundreds of local residents, landowners, farmers, and foresters received letters from Sweden's Mining Inspectorate in Stockholm informing them that <strong>Bergslagen Metals AS</strong> had been granted an exclusive permit to conduct mining research in the Viken area — overlapping with private properties, farms, and forest holdings across the Berg Municipality.</p>
+
+      <blockquote>
+        "No, hell no! I will not allow them to dig under my house!"
+        <cite>— Ida Asp, local resident and Berg Municipality councillor, upon receiving her letter</cite>
+      </blockquote>
+
+      <p>The letters triggered immediate community organising. Ida Asp, a civil servant and vice-president of the Berg municipality council, began making calls and organising meetings. At the first gathering, over 100 people showed up — including residents who described themselves as normally disengaged from environmental causes.</p>
+
+      <h2 id="geology">2. Geology &amp; Mineral Deposits</h2>
+      <p>Sweden holds an estimated <strong>27% of Europe's known uranium reserves</strong> within its bedrock, according to the Geological Survey of Sweden. Much of this lies in the alum shale formations of central Sweden, particularly in Jämtland.</p>
+      <p>The <strong>Viken deposit</strong> and <strong>Häggån project</strong> area are polymetallic — meaning they contain multiple commercially valuable minerals alongside uranium, including:</p>
+      <ul>
+        <li>Uranium (U₃O₈)</li>
+        <li>Vanadium</li>
+        <li>Potassium / Potash</li>
+        <li>Zinc</li>
+        <li>Molybdenum</li>
+        <li>Nickel and copper</li>
+        <li>Rare earth elements</li>
+      </ul>
+      <p>Aura Energy's Häggån deposit alone has been estimated to contain around <strong>800 million pounds of uranium oxide</strong> — enough, the company claims, to meet Sweden's uranium needs for over 300 years at current usage levels.</p>
+
+      <h2 id="companies">3. Mining Companies Involved</h2>
+
+      <h3 id="aura">3.1 Aura Energy (Australia)</h3>
+      <p>Aura Energy (ASX: AEE; AIM: AURA) is an Australian mining exploration company that has held exploration permits in the Jämtland region since 2006. The company owns the <strong>Häggån vanadium, potash, and uranium project</strong> along the Häggån River. It has lodged a 25-year exploitation permit application with Sweden's Mining Inspectorate.</p>
+
+      <h3 id="district">3.2 District Metals (Canada)</h3>
+      <p>Canadian company <strong>District Metals</strong> (TSXV: DMX) entered Sweden in 2020 and has acquired sole control of the Viken deposit. Following Sweden's repeal of the uranium ban in November 2025, the company announced plans for fieldwork at Viken including geophysics, drilling, and an economic feasibility study.</p>
+
+      <h3 id="bergslagen">3.3 Bergslagen Metals</h3>
+      <p>Bergslagen Metals AS was named as the entity granted an exclusive permit to conduct mining research in the Viken number 2 area in Berg Municipality, per the letters sent to residents in April 2023.</p>
+
+      <h2 id="ban">4. Sweden's Uranium Ban &amp; Its Repeal</h2>
+      <p>In 2018, the Swedish Parliament passed a moratorium banning uranium exploration and mining. This immediately halted commercial activity — and led Aura Energy to sue the Swedish state for <strong>approximately SEK 17 billion (~$1.8 billion USD)</strong> in compensation under the Energy Charter Treaty.</p>
+      <p>However, in the aftermath of Russia's 2022 invasion of Ukraine and Europe's subsequent energy security crisis, political attitudes shifted. In February 2024, Sweden's Minister for Climate and Environment announced an inquiry into whether to lift the ban. In late 2024, the inquiry concluded that uranium should be regulated under the existing Minerals Act framework like other minerals.</p>
+      <p>On <strong>November 2025</strong>, Sweden's parliament, the Riksdag, voted to repeal the 2018 moratorium, re-enabling uranium exploration and mining from 1 January 2026.</p>
+
+      <h2 id="opposition">5. Community Opposition</h2>
+      <p>Opposition in Oviken and across Jämtland has been unusually broad and cross-partisan. Even residents who described themselves as not normally engaged with environmental issues came out against the mining proposals.</p>
+      <p>Key figures in the resistance include:</p>
+      <ul>
+        <li><strong>Ida Asp</strong> — Local resident, civil servant, and Berg Municipality councillor who became a leading protest organiser.</li>
+        <li><strong>Urban Tirén</strong> — Long-serving head of the paediatric department at Östersund Hospital, who drew parallels between alum shale mining and cancer: <em>"Mining in the alum shale is like cancer. It only spreads and spreads, causing great damage."</em></li>
+      </ul>
+      <p>Campaigners have also drawn on a Swedish government position from 2020, in which authorities stated that alum shale mining was "unacceptable," as part of their advocacy strategy.</p>
+
+      <h2 id="environmental">6. Environmental Concerns</h2>
+      <p>The core environmental concerns focus on several interconnected risks:</p>
+
+      <h3>6.1 Water Contamination</h3>
+      <p>The proposed mining areas sit in the immediate vicinity of <strong>Storsjön</strong>, Sweden's fifth-largest lake, which supplies drinking water to approximately 60,000 people. Campaigners and scientists warn that alum shale mining has historically contaminated water supplies wherever it has been conducted. The region is also criss-crossed by rivers and streams feeding into the broader watershed.</p>
+
+      <h3>6.2 Agricultural Impact</h3>
+      <p>Jämtland County is described as an unusually fertile region — local residents claim approximately 85% food self-sufficiency. Opponents fear that mining-related contamination of soil and water could devastate this agricultural productivity.</p>
+
+      <h3>6.3 Alum Shale Risks</h3>
+      <p>Alum shale is a particular concern because it contains naturally occurring radioactive materials and heavy metals that, when disturbed, can leach into surrounding soil and groundwater. Urban Tirén has stated that "mining in alum shale has not been proven safe for the environment in any place in the world."</p>
+
+      <h3>6.4 Domino Effect</h3>
+      <p>Opponents fear that granting a single mining permit could trigger a domino effect, with the entire Jämtland region potentially opening up to large-scale industrial mining — transforming its landscape irreversibly.</p>
+
+      <h2 id="legal">7. Legal Actions</h2>
+      <p>The most significant legal action to date has been Aura Energy's claim against the Swedish state of approximately <strong>SEK 17 billion (~$1.8 billion USD)</strong> in compensation following the 2018 uranium mining ban, filed under the Energy Charter Treaty. This case illustrates the legal power mining companies can wield against governments that attempt to regulate or ban extraction.</p>
+
+      <h2 id="current">8. Current Status (2026)</h2>
+      <p>As of early 2026, following the Riksdag's repeal of the uranium ban, the situation has entered a new and more urgent phase:</p>
+      <ul>
+        <li>Uranium exploration and mining are now legally permissible in Sweden from 1 January 2026.</li>
+        <li>Aura Energy holds a 25-year exploitation permit application for Häggån.</li>
+        <li>District Metals has announced plans for active fieldwork — including geophysics, drilling and an economic study — at the Viken deposit.</li>
+        <li>Community resistance in Oviken and across Jämtland remains strong and organised.</li>
+        <li>Legal, political, and environmental challenges to the mining permits are ongoing.</li>
+      </ul>
+
+      <h2 id="references">9. References</h2>
+      <ol class="references">
+        <li>Geographical Magazine — <a href="https://geographical.co.uk/science-environment/could-this-tranquil-spot-in-sweden-become-home-to-a-uranium-mine" target="_blank">Could this tranquil spot in Sweden become home to a uranium mine?</a></li>
+        <li>Revolve Media — <a href="https://revolve.media/features/uranium-mining-resurfaces-in-swedish-village" target="_blank">Uranium Mining Resurfaces in Swedish Village</a></li>
+        <li>Wikipedia — <a href="https://en.m.wikipedia.org/wiki/Mining_in_Sweden" target="_blank">Mining in Sweden</a></li>
+        <li>World Nuclear News — <a href="https://www.world-nuclear-news.org/articles/government-inquiry-recommends-lifting-swedish-uranium-ban" target="_blank">Government inquiry recommends lifting Swedish uranium ban</a></li>
+        <li>Mining.com — <a href="https://www.mining.com/sweden-lifts-uranium-ban/" target="_blank">Sweden lifts uranium mining ban</a></li>
+        <li>Teller Report — <a href="https://www.tellerreport.com/news/2019-11-29---sweden-is-sued-for-sek-17-billion-by-a-foreign-company---a-unique-case-from-j%C3%A4mtland-.HyW63aHR2B.html" target="_blank">Sweden sued for SEK 17 billion by Aura Energy</a></li>
+        <li>Mining Technology — <a href="https://www.mining-technology.com/news/district-control-viken-deposit-sweden/" target="_blank">District Metals takes sole control of Sweden's Viken deposit</a></li>
+      </ol>
+    </div>
+
+    <div class="categories">
+      <strong>Categories:</strong>
+      <a href="#">Sweden</a>
+      <a href="#">Jämtland</a>
+      <a href="#">Uranium Mining</a>
+      <a href="#">Environmental Disputes</a>
+      <a href="#">Alum Shale</a>
+      <a href="#">Water Rights</a>
+      <a href="#">Community Resistance</a>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Related Articles</div>
+      <div class="sidebar-box-body">
+        <ul>
+          <li><a href="#">Häggån River Project</a></li>
+          <li><a href="#">Alum Shale Mining Risks</a></li>
+          <li><a href="#">Storsjön Lake</a></li>
+          <li><a href="#">Swedish Mining Law</a></li>
+          <li><a href="#">Kiruna Mine &amp; Relocation</a></li>
+          <li><a href="#">Kallak Iron Mine (Jokkmokk)</a></li>
+          <li><a href="#">Energy Charter Treaty</a></li>
+          <li><a href="#">Sami Land Rights</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Companies Involved</div>
+      <div class="sidebar-box-body">
+        <ul>
+          <li><a href="#">Aura Energy (AUS)</a> <span class="status-tag tag-red">Active</span></li>
+          <li><a href="#">District Metals (CAN)</a> <span class="status-tag tag-red">Active</span></li>
+          <li><a href="#">Bergslagen Metals</a> <span class="status-tag tag-orange">Permit holder</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Key Dates</div>
+      <div class="sidebar-box-body">
+        <ul>
+          <li><strong>2006</strong> — Aura Energy first permit</li>
+          <li><strong>2018</strong> — Uranium ban passed</li>
+          <li><strong>2019</strong> — Aura sues Sweden (SEK 17bn)</li>
+          <li><strong>2020</strong> — District Metals enters</li>
+          <li><strong>Apr 2023</strong> — Resident letters sent</li>
+          <li><strong>Feb 2024</strong> — Ban inquiry announced</li>
+          <li><strong>Nov 2025</strong> — Ban repealed by Riksdag</li>
+          <li><strong>Jan 2026</strong> — Mining legally permitted</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Get Involved</div>
+      <div class="sidebar-box-body">
+        <p>This is a community-maintained wiki. If you have information, sources, or updates about this or other mining projects, please contribute.</p>
+        <br>
+        <a href="#">→ Edit this article</a><br><br>
+        <a href="#">→ Submit a new article</a><br><br>
+        <a href="#">→ Contact us</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <p>Anti-Mining Information Project · Community Knowledge Base · Content available under open licence · <a href="#">Privacy</a> · <a href="#">About</a></p>
+</footer>
+
+</body>
+</html>
